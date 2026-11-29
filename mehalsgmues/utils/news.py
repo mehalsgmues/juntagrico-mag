@@ -13,7 +13,11 @@ def get_recent_posts():
         pass
     if response:
         html = ''
-        for post in response.json():
+        try:
+            posts = response.json()
+        except requests.exceptions.JSONDecodeError:
+            return 'Die Neuigkeiten konnten nicht geladen werden.'
+        for post in posts:
             html += '<h2 class="wp-title">' + post['title']['rendered'] + "</h2>"
             html += post['content']['rendered']
         return html
