@@ -1,9 +1,7 @@
 from datetime import datetime, timedelta
 
-import requests
 from dateutil.relativedelta import relativedelta
 from django.db.models import Sum
-from django.utils import timezone
 from juntagrico.entity.subs import SubscriptionPart, Subscription
 from juntagrico.util.models import q_canceled, q_deactivated
 

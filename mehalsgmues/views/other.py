@@ -1,6 +1,5 @@
 
 from django.contrib.admin.views.decorators import staff_member_required
-from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -9,6 +8,7 @@ from juntagrico.entity.subs import Subscription
 from juntagrico.entity.subtypes import SubscriptionType
 from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
+
 
 @staff_member_required
 def excel_export_subscriptions(request):
