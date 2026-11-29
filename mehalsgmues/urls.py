@@ -47,9 +47,6 @@ urlpatterns = [
     path('stats/export', stats.stats_export, name='mag-stats-export'),
     path('stats/<slug:trunc>', stats.stats, name='mag-stats-by'),
 
-    # Discourse SSO
-    path('sso/', sso.sso),
-
     # OAuth
     path('o/', include((oauth2_urlpatterns, oauth2_app_name), namespace='oauth2_provider')),
     path('nextcloud/profile/', sso.nextcloud_profile),
@@ -59,9 +56,6 @@ urlpatterns = [
 
     # activity profile url
     path('activityprofile/', include('activityprofile.urls')),
-
-    # ajax
-    path('ajax/notifications', other.ajax_notifications, name='ajax-notifications'),
 
     # godparents
     path('jgo/', include('juntagrico_godparent.urls')),

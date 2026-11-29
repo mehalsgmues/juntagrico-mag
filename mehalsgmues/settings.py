@@ -235,7 +235,6 @@ BUSINESS_REGULATIONS = "https://mehalsgmues.ch/betriebsreglement"
 BYLAWS = "https://mehalsgmues.ch/statutenpdf"
 FAQ_DOC = "https://mehalsgmues.ch/mitmachen/faq"
 STYLES = {'static': ['css/mehalsgmues.css']}
-# SCRIPTS = {'template': 'mag/js/page.html'}  # 2026-09-02 was needed for Forum link
 EXTRA_SUB_INFO = ""
 ACTIVITY_AREA_INFO = ""
 ENABLE_SHARES = True
@@ -259,10 +258,6 @@ FROM_FILTER = {
 }
 
 CRISPY_TEMPLATE_PACK = 'bootstrap4'
-
-DISCOURSE_BASE_URL = os.environ.get('DISCOURSE_BASE_URL')
-DISCOURSE_SSO_SECRET = os.environ.get('DISCOURSE_SSO_SECRET')
-DISCOURSE_API_KEY = os.environ.get('DISCOURSE_API_KEY')
 
 TELEGRAM_GROUP_LINK = os.environ.get('TELEGRAM_GROUP_LINK')
 

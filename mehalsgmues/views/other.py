@@ -10,9 +10,6 @@ from juntagrico.entity.subtypes import SubscriptionType
 from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 
-from mehalsgmues.utils.utils import forum_notifications
-
-
 @staff_member_required
 def excel_export_subscriptions(request):
     filename = '{}_{}.xlsx'.format(Config.vocabulary('subscription_pl'), timezone.now().date())
@@ -46,11 +43,3 @@ def excel_export_subscriptions(request):
     ws1.freeze_panes = ws1['A2']
     wb.save(response)
     return response
-
-
-@login_required
-def ajax_notifications(request):
-    notifications = forum_notifications(request.user)
-    if notifications is None:
-        notifications = u"\u00A0"
-    return HttpResponse(notifications)
