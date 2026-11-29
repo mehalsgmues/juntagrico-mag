@@ -3,6 +3,7 @@
 from django.urls import path, include
 from django.contrib import admin
 from juntagrico.views import create_subscription
+from oauth2_provider.urls import app_name as oauth2_app_name, base_urlpatterns as oauth2_urlpatterns
 
 from mehalsgmues.utils.overrides import next_start_date
 from mehalsgmues.views import api, other, sso, stats
@@ -50,7 +51,7 @@ urlpatterns = [
     path('sso/', sso.sso),
 
     # OAuth
-    path('o/', include('oauth2_provider.urls', namespace='oauth2_provider')),
+    path('o/', include((oauth2_urlpatterns, oauth2_app_name), namespace='oauth2_provider')),
     path('nextcloud/profile/', sso.nextcloud_profile),
 
     # short urls

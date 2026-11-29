@@ -1,4 +1,4 @@
-from django.urls import reverse
+from django.urls import Resolver404, resolve, reverse
 from juntagrico.tests import JuntagricoTestCase
 
 
@@ -31,3 +31,23 @@ class MagTests(JuntagricoTestCase):
 
     def test_job_admin(self):
         self.assertGet(reverse('admin:action-mass-copy-job', args=[self.job1.id]), member=self.admin)
+
+    def test_oauth_management_and_oidc_routes_are_not_exposed(self):
+        unavailable_urls = [
+            '/o/applications/',
+            '/o/applications/register/',
+            '/o/applications/not-an-app/',
+            '/o/applications/not-an-app/update/',
+            '/o/applications/not-an-app/delete/',
+            '/o/authorized_tokens/',
+            '/o/authorized_tokens/not-a-token/delete/',
+            '/o/.well-known/openid-configuration',
+            '/o/.well-known/jwks.json',
+            '/o/userinfo/',
+            '/o/logout/',
+        ]
+        for url in unavailable_urls:
+            with self.assertRaises(Resolver404):
+                resolve(url)
+
+        self.assertGet(reverse('oauth2_provider:authorize'), 400, self.member2)
