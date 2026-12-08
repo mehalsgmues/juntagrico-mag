@@ -65,4 +65,6 @@ urlpatterns = [
 
     # map job
     path('map/', include('mapjob.urls')),
+
+    path('pulse/', include('juntagrico_pulse.urls')),
 ]
