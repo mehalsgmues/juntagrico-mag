@@ -1,11 +1,12 @@
-from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
+from oauth2_provider.decorators import protected_resource
 
 
-@login_required
+@protected_resource()
 def nextcloud_profile(request):
-    member = request.user.member
-    membergroups = request.user.groups.values_list('name', flat=True)
+    resource_owner = request.resource_owner
+    member = resource_owner.member
+    membergroups = resource_owner.groups.values_list('name', flat=True)
     grouplist = list(membergroups)
     response = JsonResponse({'id': member.id,
                              'unique': f'mag-{member.id}',
