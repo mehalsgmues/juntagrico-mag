@@ -128,6 +128,13 @@ AUTHENTICATION_BACKENDS = (
     'juntagrico.util.auth.AuthenticateWithEmail',
 )
 
+AUTH_PASSWORD_VALIDATORS = [{
+    'NAME': 'juntagrico.password_validation.PrivilegedOnlyPasswordValidator',
+    'OPTIONS': {
+        'validators': defaults.password_validators,
+    },
+}]
+
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
@@ -135,6 +142,7 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'juntagrico.middleware.RequirePasswordChangeMiddleware',
     'juntagrico_pulse.middleware.RequireSurveyCompletionMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'impersonate.middleware.ImpersonateMiddleware',
